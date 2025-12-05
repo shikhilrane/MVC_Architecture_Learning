@@ -1,0 +1,73 @@
+What is design pattern? ->
+    Design patterns are reusable solution to common design problems means it is predefined ways to resolve problems/issues in software development, issues like organize the code, handle user interaction.
+    It will enhance code scalability and maintainability in web development.
+    Examples of design patterns are
+        1. Singleton Design Patterns
+        2. Factory Method Design Patterns
+        3. DAO Design Patterns
+        4. MVC Design Patterns
+        etc...
+
+MVC Design Pattern ->
+    M => Model      => Used to store data
+    V => View       => Used for frontend or presentation
+    C => Controller => Used for Backend
+    MVC architecture pattern separates the different concerns. i.e. Data Layer(M), Presentation Layer(V) and Business Layer(C) in order to develop organized and modular Java Applications.
+
+Architecture of MVC Design Pattern ->
+
+                 ------------------------                 ------------------------                 ------------------------                 ------------------------
+                 |                      |       1         |                      |        2        |                      |                 |                      |
+                 |        Client        |---------------->|      Controller      |<--------------->|        Model         |<--------------->|       DataBase       |
+                 |                      |                 |       (Servlet)      |                 |     (Java Class)     |                 |                      |
+                 ------------------------                 ------------------------                 ------------------------                 ------------------------
+                            ^                                        |
+                            |                                     3  |
+                            |                                        V
+                            |                             ------------------------
+                            |             4               |                      |
+                            |-----------------------------|        View          |
+                                                          |        (JSP)         |
+                                                          ------------------------
+
+        Scenario 1 -> If we go to any website then clicked on login button then it will open login page of the website, so in this case no need of database we needed(No DB / Model interaction)
+                      flow of this scenario is, 1 -> 3 -> 4
+        Scenario 2 -> If we go to any website then clicked on login button then it will open login page of the website, It will return the login page on user's UI and no need of database yet but as we put login credentials and click on submit button then our data will be stored in an object and that object will go to Controller and Controller will check the data from DB if the credentials matches with data from DB or not. if it matches then controller will store the data (user data like name, email, gender, city) as object in the model(java class or POJO class). Now Controller will generate View page(JSP) and the object of data stored in model will be displayed on this JSP page. so dynamic web content will happen here. and that dynamic page will be displayed to user
+                      flow of this scenario is,
+                      Client
+                      -> Controller
+                      -> View
+                      -> Client(login page displayed)
+                      -> Controller(with user login details)
+                         (NOTE: Controller don't interact with Database direct, it uses DAO to interact with DB)
+                      -> DataBase(To check user credentials)
+                      -> Controller
+                      -> Model(if user credentials are valid it will create an object for user details here)
+                      -> Controller
+                      -> View (Call related JSP for to display use data that is stored in Model) (here model's data will be viewd on related jsp, they interact with each other to display userdata)
+                      -> Client (login page will be displayed to user)
+
+                      Short Version of above by GPT
+                        Client sends request ✅
+                        Controller receives request ✅
+                        View returns login page ✅
+                        User fills login → sends to Controller ✅
+                        Controller → DAO → Database ✅
+                        Controller → Model → stores user data ✅
+                        Controller → View → show dynamic JSP ✅
+                        Client sees final page ✅
+
+        Actual flow : Controller -> Model -> View
+
+
+Project flow ->
+                                               (Controller)                           (Controller)         (View)
+        index.html -----> register.html -----> Register.java -----> login.html ------> Login.java -----> profile.jsp -----> Logout.java
+                                                                                            ^
+                                                                                            |
+                                                                                            |
+                                                                                        User.java (Model)
+                                                                                            ^
+                                                                                            |
+                                                                                            |
+                                                                                     DbConnection.java
